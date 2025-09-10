@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotógrafo Profissional | Portfólio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilo base para a fonte e cores */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            /* Previne scroll horizontal */
+        }
+
+        /* Efeito Parallax */
+        .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?q=80&w=2070&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+
+        .parallax-bg-2 {
+            background-image: url('https://images.unsplash.com/photo-1505506874110-6a7a69069a08?q=80&w=1887&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Linhas finas */
+        .thin-line {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Galeria com hover */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            width: 100%;
+        }
+
+        .gallery-item img {
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 2rem 1rem 1rem;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+
+        .gallery-item:hover .caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Carrossel de Imagens */
+        .slider {
+            width: 100%;
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+            position: relative;
+        }
+
+        .slide-track {
+            display: flex;
+            width: calc(350px * 12);
+            animation: scroll 40s linear infinite;
+        }
+
+        .slide-track-reverse {
+            display: flex;
+            width: calc(350px * 12);
+            animation: scroll-reverse 40s linear infinite;
+        }
+
+        .slider:hover .slide-track,
+        .slider:hover .slide-track-reverse {
+            animation-play-state: paused;
+        }
+
+        .slide {
+            width: 350px;
+            height: 450px;
+            padding: 0 10px;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(calc(-350px * 6));
+            }
+        }
+
+        @keyframes scroll-reverse {
+            0% {
+                transform: translateX(calc(-350px * 6));
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Animações de Revelação */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.15s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.45s;
+        }
+
+        /* Pastas de eventos */
+        .event-folder {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        .event-folder:hover {
+            border-color: #ffffff;
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Modal de Serviços */
+        #servicos-modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #servicos-modal {
+            transition: opacity 0.3s ease-in-out;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #servicos-modal-content {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Header & Navegação -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-2xl font-bold tracking-wider main-link">FOTÓGRAFO</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#sobre" class="hover:text-gray-300 transition-colors main-link">Sobre</a>
+                <a href="#portfolio" class="hover:text-gray-300 transition-colors main-link">Portfólio</a>
+                <a href="#servicos" class="hover:text-gray-300 transition-colors main-link">Serviços</a>
+                <a href="#contato" class="hover:text-gray-300 transition-colors main-link">Contato</a>
+                <a href="#" id="clientes-link" class="hover:text-gray-300 transition-colors">Clientes</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/80 backdrop-blur-sm">
+            <a href="#sobre" class="block text-center py-3 hover:bg-gray-900 transition-colors main-link">Sobre</a>
+            <a href="#portfolio"
+                class="block text-center py-3 hover:bg-gray-900 transition-colors main-link">Portfólio</a>
+            <a href="#servicos"
+                class="block text-center py-3 hover:bg-gray-900 transition-colors main-link">Serviços</a>
+            <a href="#contato" class="block text-center py-3 hover:bg-gray-900 transition-colors main-link">Contato</a>
+            <a href="#" id="clientes-link-mobile"
+                class="block text-center py-3 hover:bg-gray-900 transition-colors">Clientes</a>
+        </div>
+    </header>
+
+    <div id="main-content">
+        <main>
+            <!-- Seções do site principal (Início, Sobre, etc.) -->
+            <section id="inicio" class="h-screen flex items-center justify-center text-center parallax-bg">
+                <div class="overlay"></div>
+                <div class="relative z-10 p-4">
+                    <h1 class="text-5xl md:text-8xl font-bold tracking-tighter mb-4 leading-tight reveal">ARTE EM CADA
+                        CLIQUE</h1>
+                    <p class="text-lg md:text-2xl font-light text-gray-200 reveal reveal-delay-1">Capturando momentos,
+                        contando histórias através da lente.</p>
+                </div>
+            </section>
+            <section id="sobre" class="py-20 md:py-32 bg-black">
+                <div class="container mx-auto px-6 grid md:grid-cols-5 gap-12 items-center">
+                    <div class="md:col-span-2 reveal"><img
+                            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1887&auto=format&fit=crop"
+                            alt="Retrato do Fotógrafo" class="w-full h-auto object-cover grayscale rounded-sm"></div>
+                    <div class="md:col-span-3 reveal reveal-delay-1">
+                        <h2 class="text-4xl font-bold mb-4">SOBRE MIM</h2>
+                        <div class="w-24 h-px bg-white/50 mb-6"></div>
+                        <p class="text-gray-300 mb-4 text-lg leading-relaxed">Olá! Sou um fotógrafo apaixonado por
+                            transformar momentos fugazes em memórias eternas. Com um olhar atento aos detalhes e uma
+                            dedicação à estética, busco a beleza na simplicidade e a emoção em cada cena.</p>
+                        <p class="text-gray-300 leading-relaxed">Meu trabalho é uma fusão de técnica e sensibilidade,
+                            sempre com o objetivo de criar imagens que não apenas registrem, mas que também contem uma
+                            história poderosa e autêntica.</p>
+                    </div>
+                </div>
+            </section>
+            <section id="portfolio" class="py-20 md:py-32 bg-gray-900/50 space-y-8">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-8 reveal">
+                        <h2 class="text-4xl font-bold">PORTFÓLIO</h2>
+                        <p class="text-gray-300 mt-2">Uma seleção dos meus trabalhos favoritos.</p>
+                        <div class="w-24 h-px bg-white/50 mx-auto mt-4"></div>
+                    </div>
+                </div>
+                <!-- Carrossel 1 (Esquerda para Direita) -->
+                <div class="slider reveal reveal-delay-1">
+                    <div class="slide-track">
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=1886&auto=format&fit=crop"
+                                    alt="Projeto 1">
+                                <div class="caption">
+                                    <h3 class="font-bold">Retratos Urbanos</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=2070&auto=format&fit=crop"
+                                    alt="Projeto 2">
+                                <div class="caption">
+                                    <h3 class="font-bold">Automotivo</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1542848440-845683d816de?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 3">
+                                <div class="caption">
+                                    <h3 class="font-bold">Arquitetura e Linhas</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1588243396593-247970d5e156?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 4">
+                                <div class="caption">
+                                    <h3 class="font-bold">Minimalismo</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1558236249-3cf8855585b2?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 5">
+                                <div class="caption">
+                                    <h3 class="font-bold">Eventos Especiais</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=1968&auto=format&fit=crop"
+                                    alt="Projeto 6">
+                                <div class="caption">
+                                    <h3 class="font-bold">Paisagens Aéreas</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=1886&auto=format&fit=crop"
+                                    alt="Projeto 1">
+                                <div class="caption">
+                                    <h3 class="font-bold">Retratos Urbanos</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=2070&auto=format&fit=crop"
+                                    alt="Projeto 2">
+                                <div class="caption">
+                                    <h3 class="font-bold">Automotivo</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1542848440-845683d816de?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 3">
+                                <div class="caption">
+                                    <h3 class="font-bold">Arquitetura e Linhas</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1588243396593-247970d5e156?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 4">
+                                <div class="caption">
+                                    <h3 class="font-bold">Minimalismo</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1558236249-3cf8855585b2?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 5">
+                                <div class="caption">
+                                    <h3 class="font-bold">Eventos Especiais</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=1968&auto=format&fit=crop"
+                                    alt="Projeto 6">
+                                <div class="caption">
+                                    <h3 class="font-bold">Paisagens Aéreas</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- NOVO: Carrossel 2 (Direita para Esquerda) -->
+                <div class="slider reveal reveal-delay-2">
+                    <div class="slide-track-reverse">
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1531804055935-76742b864b8a?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 7">
+                                <div class="caption">
+                                    <h3 class="font-bold">Aventura</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?q=80&w=1888&auto=format&fit=crop"
+                                    alt="Projeto 8">
+                                <div class="caption">
+                                    <h3 class="font-bold">Sessão Lifestyle</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1920&auto=format&fit=crop"
+                                    alt="Projeto 9">
+                                <div class="caption">
+                                    <h3 class="font-bold">Moda Urbana</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 10">
+                                <div class="caption">
+                                    <h3 class="font-bold">Gastronomia</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1518049362265-d5b2a6467637?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 11">
+                                <div class="caption">
+                                    <h3 class="font-bold">Animais</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=2070&auto=format&fit=crop"
+                                    alt="Projeto 12">
+                                <div class="caption">
+                                    <h3 class="font-bold">Casamentos</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1531804055935-76742b864b8a?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 7">
+                                <div class="caption">
+                                    <h3 class="font-bold">Aventura</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?q=80&w=1888&auto=format&fit=crop"
+                                    alt="Projeto 8">
+                                <div class="caption">
+                                    <h3 class="font-bold">Sessão Lifestyle</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1920&auto=format&fit=crop"
+                                    alt="Projeto 9">
+                                <div class="caption">
+                                    <h3 class="font-bold">Moda Urbana</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 10">
+                                <div class="caption">
+                                    <h3 class="font-bold">Gastronomia</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1518049362265-d5b2a6467637?q=80&w=1887&auto=format&fit=crop"
+                                    alt="Projeto 11">
+                                <div class="caption">
+                                    <h3 class="font-bold">Animais</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <div class="gallery-item group"><img
+                                    src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=2070&auto=format&fit=crop"
+                                    alt="Projeto 12">
+                                <div class="caption">
+                                    <h3 class="font-bold">Casamentos</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="servicos" class="py-20 md:py-32 bg-black">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16 reveal">
+                        <h2 class="text-4xl font-bold">SERVIÇOS</h2>
+                        <p class="text-gray-300 mt-2">Como posso ajudar a contar a sua história.</p>
+                        <div class="w-24 h-px bg-white/50 mx-auto mt-4"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="service-card border thin-line p-8 rounded-sm reveal reveal-delay-1 transition-all duration-300 hover:border-white hover:scale-105 flex flex-col"
+                            data-title="Ensaios Fotográficos"
+                            data-includes="['Sessão de 2 horas', '2 locações à sua escolha', '30 fotos tratadas em alta resolução', 'Galeria online privada']"
+                            data-process="Iniciamos com uma conversa para entender seu estilo. No dia, criamos um ambiente descontraído para capturar sua essência. As fotos são entregues em até 15 dias."
+                            data-images="['https://images.unsplash.com/photo-1509909756405-be0199881695?q=80&w=500&auto=format&fit=crop', 'https://images.unsplash.com/photo-1549488344-cbb6c34cf08b?q=80&w=500&auto=format&fit=crop']">
+                            <h3 class="text-2xl font-bold mb-4">Ensaios</h3>
+                            <p class="text-gray-400 flex-grow">Individuais, casais ou família. Sessões fotográficas
+                                personalizadas para capturar sua essência.</p>
+                            <p class="text-3xl font-bold mt-6">A partir de R$ 800</p>
+                            <button
+                                class="saiba-mais-btn mt-6 border border-white/50 text-white/80 py-2 px-4 rounded-sm hover:bg-white hover:text-black transition-colors duration-300">Saiba
+                                Mais</button>
+                        </div>
+                        <div class="service-card border thin-line p-8 rounded-sm reveal reveal-delay-2 transition-all duration-300 hover:border-white hover:scale-105 flex flex-col"
+                            data-title="Cobertura de Eventos"
+                            data-includes="['Cobertura de até 8 horas', 'Mínimo de 400 fotos tratadas', 'Álbum de fotos premium (opcional)', 'Entrega em galeria online']"
+                            data-process="Realizamos reuniões prévias para alinhar todos os detalhes. No dia do evento, nossa equipe cobre todos os momentos importantes com discrição. O material final é entregue em até 45 dias."
+                            data-images="['https://images.unsplash.com/photo-1542037104857-e617d5b12c25?q=80&w=500&auto=format&fit=crop', 'https://images.unsplash.com/photo-1530024476259-c43236e78881?q=80&w=500&auto=format&fit=crop']">
+                            <h3 class="text-2xl font-bold mb-4">Eventos</h3>
+                            <p class="text-gray-400 flex-grow">Cobertura completa de casamentos, aniversários e eventos
+                                corporativos com discrição e profissionalismo.</p>
+                            <p class="text-3xl font-bold mt-6">A partir de R$ 2.500</p>
+                            <button
+                                class="saiba-mais-btn mt-6 border border-white/50 text-white/80 py-2 px-4 rounded-sm hover:bg-white hover:text-black transition-colors duration-300">Saiba
+                                Mais</button>
+                        </div>
+                        <div class="service-card border thin-line p-8 rounded-sm reveal reveal-delay-3 transition-all duration-300 hover:border-white hover:scale-105 flex flex-col"
+                            data-title="Fotografia Comercial"
+                            data-includes="['Fotografia de produtos (still)', 'Fotografia de arquitetura e interiores', 'Conteúdo para redes sociais', 'Tratamento de imagem profissional']"
+                            data-process="O projeto começa com um briefing detalhado para entender as necessidades da sua marca. Planejamos o shooting e executamos com precisão técnica. O material é entregue alinhado à sua identidade visual."
+                            data-images="['https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=500&auto=format&fit=crop', 'https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?q=80&w=500&auto=format&fit=crop']">
+                            <h3 class="text-2xl font-bold mb-4">Comercial</h3>
+                            <p class="text-gray-400 flex-grow">Fotografia de produtos, arquitetura e conteúdo para
+                                marcas que buscam uma imagem de impacto.</p>
+                            <p class="text-3xl font-bold mt-6">Sob consulta</p>
+                            <button
+                                class="saiba-mais-btn mt-6 border border-white/50 text-white/80 py-2 px-4 rounded-sm hover:bg-white hover:text-black transition-colors duration-300">Saiba
+                                Mais</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-32 parallax-bg-2 text-center">
+                <div class="overlay"></div>
+                <div class="relative z-10 p-4">
+                    <h2 class="text-4xl md:text-5xl font-bold reveal">Vamos criar algo incrível juntos?</h2>
+                    <p class="mt-4 text-lg md:text-xl text-gray-200 max-w-2xl mx-auto reveal reveal-delay-1">Estou
+                        pronto para ouvir suas ideias e transformá-las em imagens memoráveis.</p>
+                    <a href="#contato"
+                        class="mt-8 inline-block bg-white text-black font-bold py-3 px-8 rounded-sm hover:bg-gray-200 transition-transform hover:scale-105 reveal reveal-delay-2 main-link">Entre
+                        em Contato</a>
+                </div>
+            </section>
+            <section id="contato" class="py-20 md:py-32 bg-black">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-4xl font-bold reveal">CONTATO</h2>
+                    <p class="text-gray-300 mt-2 reveal reveal-delay-1">Envie uma mensagem. Será um prazer conversar.
+                    </p>
+                    <div class="w-24 h-px bg-white/50 mx-auto mt-4 reveal reveal-delay-1"></div>
+                    <div class="max-w-xl mx-auto mt-12 text-left reveal reveal-delay-2">
+                        <form action="#" method="POST">
+                            <div class="mb-5"><label for="name"
+                                    class="block mb-2 text-sm font-medium text-gray-300">Nome</label><input type="text"
+                                    id="name" name="name"
+                                    class="block w-full p-3 bg-white text-black border border-gray-300 rounded-sm focus:ring-1 focus:ring-black focus:border-black outline-none transition-colors"
+                                    required></div>
+                            <div class="mb-5"><label for="email"
+                                    class="block mb-2 text-sm font-medium text-gray-300">Email</label><input
+                                    type="email" id="email" name="email"
+                                    class="block w-full p-3 bg-white text-black border border-gray-300 rounded-sm focus:ring-1 focus:ring-black focus:border-black outline-none transition-colors"
+                                    required></div>
+                            <div class="mb-6"><label for="message"
+                                    class="block mb-2 text-sm font-medium text-gray-300">Mensagem</label><textarea
+                                    id="message" name="message" rows="4"
+                                    class="block w-full p-3 bg-white text-black border border-gray-300 rounded-sm focus:ring-1 focus:ring-black focus:border-black outline-none transition-colors"
+                                    required></textarea></div>
+                            <button type="submit"
+                                class="w-full bg-white text-black font-bold py-3 px-8 rounded-sm hover:bg-gray-200 transition-transform hover:scale-105">Enviar
+                                Mensagem</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="bg-gray-900/50 border-t thin-line">
+            <div class="container mx-auto px-6 py-8 text-center text-gray-400">
+                <p>&copy; <span id="year"></span> Nome do Fotógrafo. Todos os direitos reservados.</p>
+                <p class="text-sm mt-2">Design e desenvolvimento com paixão.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ÁREA DO CLIENTE -->
+    <section id="clientes-area" class="hidden min-h-screen bg-black py-32">
+        <div class="container mx-auto px-6 text-center">
+            <button id="back-to-main"
+                class="absolute top-24 left-6 text-white hover:text-gray-300 transition-colors">&larr; Voltar ao
+                site</button>
+            <h2 class="text-4xl font-bold reveal">ÁREA DO CLIENTE</h2>
+            <p class="text-gray-300 mt-2 reveal reveal-delay-1">Acesse a galeria do seu evento.</p>
+            <div class="w-24 h-px bg-white/50 mx-auto mt-4 reveal reveal-delay-1"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16 text-left">
+                <div class="event-folder reveal reveal-delay-2" data-password="123"
+                    data-link="https://exemplo.com/galeria/ana-e-joao">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-4 text-gray-400" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                            d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                    </svg>
+                    <h3 class="font-bold text-lg">Casamento Ana & João</h3>
+                    <p class="text-sm text-gray-400">24 de Agosto, 2024</p>
+                </div>
+                <div class="event-folder reveal reveal-delay-3" data-password="123"
+                    data-link="https://exemplo.com/galeria/inovatech">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-4 text-gray-400" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                            d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                    </svg>
+                    <h3 class="font-bold text-lg">Ensaio Corporativo</h3>
+                    <p class="text-sm text-gray-400">Empresa InovaTech</p>
+                </div>
+                <div class="event-folder reveal" data-password="123"
+                    data-link="https://exemplo.com/galeria/maria-clara">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-4 text-gray-400" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                            d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                    </svg>
+                    <h3 class="font-bold text-lg">Aniversário de 15 Anos</h3>
+                    <p class="text-sm text-gray-400">Debutante Maria Clara</p>
+                </div>
+                <div class="event-folder reveal reveal-delay-1" data-password="123"
+                    data-link="https://exemplo.com/galeria/batizado-lucas">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-4 text-gray-400" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                            d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                    </svg>
+                    <h3 class="font-bold text-lg">Batizado do Lucas</h3>
+                    <p class="text-sm text-gray-400">12 de Julho, 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Senha -->
+    <div id="password-modal"
+        class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-80">
+        <div class="bg-gray-900 p-8 rounded-md shadow-lg w-full max-w-sm text-center border thin-line">
+            <h3 class="text-xl font-bold mb-4">Acesso Restrito</h3>
+            <p class="text-gray-400 mb-6">Por favor, insira a senha para visualizar esta galeria.</p>
+            <form id="password-form">
+                <input type="password" id="password-input"
+                    class="block w-full p-3 bg-gray-800 border border-gray-700 rounded-sm focus:ring-1 focus:ring-white focus:border-white outline-none transition-colors text-center"
+                    placeholder="******" required>
+                <p id="password-error" class="text-red-500 text-sm mt-2 h-4"></p>
+                <div class="flex gap-4 mt-6">
+                    <button type="button" id="close-modal-button"
+                        class="w-full bg-gray-700 text-white font-bold py-3 px-6 rounded-sm hover:bg-gray-600 transition-colors">Cancelar</button>
+                    <button type="submit"
+                        class="w-full bg-white text-black font-bold py-3 px-6 rounded-sm hover:bg-gray-200 transition-colors">Acessar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes do Serviço -->
+    <div id="servicos-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4">
+        <div id="servicos-modal-content"
+            class="bg-gray-900 p-6 md:p-8 rounded-md shadow-lg w-full max-w-4xl text-left border thin-line relative max-h-[90vh] overflow-y-auto">
+            <button id="close-servicos-modal"
+                class="absolute top-4 right-5 text-gray-400 hover:text-white text-4xl font-light">&times;</button>
+
+            <h3 id="modal-title" class="text-3xl md:text-4xl font-bold mb-6 text-white"></h3>
+
+            <div id="modal-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8"></div>
+
+            <hr class="thin-line mb-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-bold text-xl mb-4 text-white">O que está incluído:</h4>
+                    <ul id="modal-includes" class="text-gray-300 space-y-3"></ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-4 text-white">Nosso Processo:</h4>
+                    <p id="modal-process" class="text-gray-300 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('bg-black', window.scrollY > 50);
+            header.classList.toggle('shadow-lg', window.scrollY > 50);
+        });
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        const mobileLinks = mobileMenu.getElementsByTagName('a');
+        for (const link of mobileLinks) {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const mainContent = document.getElementById('main-content');
+        const clientesArea = document.getElementById('clientes-area');
+        const clientesLink = document.getElementById('clientes-link');
+        const clientesLinkMobile = document.getElementById('clientes-link-mobile');
+        const backToMainButton = document.getElementById('back-to-main');
+        const mainNavLinks = document.querySelectorAll('.main-link');
+
+        function showClientesArea(event) {
+            event.preventDefault();
+            mainContent.classList.add('hidden');
+            clientesArea.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showMainContent(event) {
+            if (event.currentTarget.getAttribute('href').startsWith('#')) event.preventDefault();
+            mainContent.classList.remove('hidden');
+            clientesArea.classList.add('hidden');
+            const targetId = event.currentTarget.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        clientesLink.addEventListener('click', showClientesArea);
+        clientesLinkMobile.addEventListener('click', showClientesArea);
+        backToMainButton.addEventListener('click', (e) => {
+            const mockEvent = { preventDefault: () => { }, currentTarget: document.querySelector('a[href="#inicio"]') };
+            showMainContent(mockEvent);
+        });
+        mainNavLinks.forEach(link => link.addEventListener('click', showMainContent));
+
+        // LÓGICA DO MODAL DE SENHA
+        const passwordModal = document.getElementById('password-modal');
+        const passwordForm = document.getElementById('password-form');
+        const passwordInput = document.getElementById('password-input');
+        const passwordError = document.getElementById('password-error');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const eventFolders = document.querySelectorAll('.event-folder');
+        let activeFolder = null;
+
+        function openPasswordModal(folder) {
+            activeFolder = folder;
+            passwordModal.classList.remove('hidden');
+            passwordInput.focus();
+        }
+
+        function closePasswordModal() {
+            passwordModal.classList.add('hidden');
+            passwordForm.reset();
+            passwordError.textContent = '';
+            activeFolder = null;
+        }
+
+        eventFolders.forEach(folder => {
+            folder.addEventListener('click', () => openPasswordModal(folder));
+        });
+
+        passwordForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const enteredPassword = passwordInput.value;
+            const correctPassword = activeFolder.dataset.password;
+
+            if (enteredPassword === correctPassword) {
+                const link = activeFolder.dataset.link;
+                window.open(link, '_blank');
+                closePasswordModal();
+            } else {
+                passwordError.textContent = 'Senha incorreta. Tente novamente.';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+
+        closeModalButton.addEventListener('click', closePasswordModal);
+        passwordModal.addEventListener('click', (e) => {
+            if (e.target === passwordModal) {
+                closePasswordModal();
+            }
+        });
+
+        // LÓGICA DO MODAL DE SERVIÇOS
+        const servicosModal = document.getElementById('servicos-modal');
+        if (servicosModal) {
+            const closeServicosModalButton = document.getElementById('close-servicos-modal');
+            const saibaMaisButtons = document.querySelectorAll('.saiba-mais-btn');
+
+            const modalTitle = document.getElementById('modal-title');
+            const modalIncludes = document.getElementById('modal-includes');
+            const modalProcess = document.getElementById('modal-process');
+            const modalGallery = document.getElementById('modal-gallery');
+
+            function openServicosModal(card) {
+                modalTitle.textContent = card.dataset.title;
+                modalProcess.textContent = card.dataset.process;
+
+                modalIncludes.innerHTML = '';
+                const includes = JSON.parse(card.dataset.includes.replace(/'/g, '"'));
+                includes.forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-center';
+                    li.innerHTML = `<svg class="w-5 h-5 mr-3 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>${item}</span>`;
+                    modalIncludes.appendChild(li);
+                });
+
+                modalGallery.innerHTML = '';
+                const images = JSON.parse(card.dataset.images.replace(/'/g, '"'));
+                images.forEach(src => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `Exemplo de ${card.dataset.title}`;
+                    img.className = 'w-full h-auto object-cover rounded-md';
+                    modalGallery.appendChild(img);
+                });
+
+                servicosModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Impede o scroll do fundo
+            }
+
+            function closeServicosModal() {
+                servicosModal.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Restaura o scroll do fundo
+            }
+
+            saibaMaisButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const card = button.closest('.service-card');
+                    openServicosModal(card);
+                });
+            });
+
+            closeServicosModalButton.addEventListener('click', closeServicosModal);
+            servicosModal.addEventListener('click', (e) => {
+                if (e.target === servicosModal) {
+                    closeServicosModal();
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
